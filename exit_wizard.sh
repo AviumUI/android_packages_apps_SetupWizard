@@ -1,23 +1,8 @@
 #!/bin/bash
 
-# SPDX-FileCopyrightText: The LineageOS Project
-# SPDX-License-Identifier: Apache-2.0
-
 adb root
-wait ${!}
-has_google_suw=$(adb shell pm list packages com.google.android.setupwizard)
-adb shell pm enable org.lineageos.setupwizard/.FinishActivity || true
-if [[ ! -z "$has_google_suw" ]]
-then
-    wait ${!}
-    adb shell pm enable com.google.android.setupwizard/.SetupWizardExitActivity || true
-    wait ${!}
-fi
-sleep 1
-adb shell am start org.lineageos.setupwizard/.FinishActivity || true
-if [[ ! -z "$has_google_suw" ]]
-then
-    wait ${!}
-    sleep 1
-    adb shell am start com.google.android.setupwizard/.SetupWizardExitActivity
-fi
+adb wait-for-device
+adb shell pm disable org.avium.setupwizard/org.avium.setupwizard.SetupWizardActivity || true
+adb shell settings put global device_provisioned 1
+adb shell settings put secure user_setup_complete 1
+adb shell am start -a android.intent.action.MAIN -c android.intent.category.HOME

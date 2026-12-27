@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The AviumUI Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<WizardScript xmlns:wizard="http://schemas.android.com/apk/res/com.google.android.setupwizard"
+    wizard:firstAction="welcome">
+
+    <WizardAction
+        id="welcome"
+        wizard:uri="intent:#Intent;action=org.avium.setupwizard.WELCOME;end">
+        <result
+            wizard:name="skip"
+            wizard:resultCode="1" />
+        <result wizard:action="restore" />
+    </WizardAction>
+
+    <WizardAction
+        id="restore"
+        wizard:uri="intent:#Intent;action=org.avium.setupwizard.RESTORE_BACKUP;end">
+        <result wizard:action="location_settings" />
+    </WizardAction>
+
+    <WizardAction
+        id="location_settings"
+        wizard:uri="intent:#Intent;action=org.avium.setupwizard.LOCATION_SETTINGS;end">
+        <result wizard:action="avium_features" />
+    </WizardAction>
+
+    <WizardAction
+        id="avium_features"
+        wizard:uri="intent:#Intent;action=org.avium.setupwizard.AVIUM_FEATURES;end">
+        <result wizard:action="biometric_settings" />
+    </WizardAction>
+
+    <WizardAction
+        id="biometric_settings"
+        wizard:uri="intent:#Intent;action=org.avium.setupwizard.BIOMETRIC_SETTINGS;end">
+        <result wizard:action="lockscreen_settings" />
+    </WizardAction>
+
+    <WizardAction
+        id="lockscreen_settings"
+        wizard:uri="intent:#Intent;action=org.avium.setupwizard.LOCKSCREEN_SETTINGS;end">
+        <result wizard:action="theme_settings" />
+    </WizardAction>
+
+    <WizardAction
+        id="theme_settings"
+        wizard:uri="intent:#Intent;action=org.avium.setupwizard.THEME_SETTINGS;end">
+        <result wizard:action="navigation_settings" />
+    </WizardAction>
+
+    <WizardAction
+        id="navigation_settings"
+        wizard:uri="intent:#Intent;action=org.avium.setupwizard.NAVIGATION_SETTINGS;end">
+        <result wizard:action="finish" />
+    </WizardAction>
+
+    <WizardAction
+        id="finish"
+        wizard:uri="intent:#Intent;action=org.avium.setupwizard.SETUP_COMPLETE;end" />
+
+</WizardScript>

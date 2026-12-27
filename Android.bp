@@ -1,32 +1,43 @@
 //
+// Copyright (C) 2026 The AviumUI Project
 // SPDX-FileCopyrightText: The LineageOS Project
 // SPDX-License-Identifier: Apache-2.0
 //
 
-android_app {
-    name: "LineageSetupWizard",
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
 
-    srcs: ["src/**/*.java"],
+android_app {
+    name: "AviumSetupWizard",
+
+    srcs: ["src/**/*.kt"],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
 
     certificate: "platform",
     privileged: true,
-    privapp_allowlist: "org.lineageos.setupwizard.xml",
+    privapp_allowlist: "org.avium.setupwizard.xml",
     system_ext_specific: true,
     platform_apis: true,
 
     overrides: ["Provision"],
 
     optimize: {
+        enabled: true,
+        optimize: true,
+        shrink_resources: false,
         proguard_flags_files: ["proguard.flags"],
     },
 
     static_libs: [
         "androidx.activity_activity",
+        "androidx.leanback_leanback",
         "SettingsLib",
         "setupcompat",
         "setupdesign",
         "SystemUISharedLib",
-        "org.lineageos.platform.internal",
+        "zxing-core",
     ],
 
     libs: ["telephony-common"],

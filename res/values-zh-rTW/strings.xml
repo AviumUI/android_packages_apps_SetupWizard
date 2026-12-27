@@ -31,25 +31,31 @@
     <string name="setup_location">定位服務</string>
     <string name="location_access_summary"><b>允許您許可的應用程式</b>使用您的定位資訊。可能包括您目前和過去的位置。</string>
     <string name="location_agps_access_summary">定位功能啟用後<b>將從網路上下載衛星輔助定位資料</b>，藉此增加定位的準確度及效能。</string>
-    <string name="update_recovery_title">更新 Lineage Recovery</string>
-    <string name="update_recovery_description">每次更新後，在第一次啟動時更新 Lineage Recovery。</string>
-    <string name="update_recovery_warning">一旦安裝完成，Recovery 就會更新。如果您希望保持原樣，請停用此功能。</string>
-    <string name="update_recovery_setting">與系統一起更新 Lineage Recovery</string>
-    <string name="update_recovery_full_description"><xliff:g id="recovery_update_description">%1$s</xliff:g>\n<xliff:g id="recovery_update_warning">%2$s</xliff:g></string>
-    <string name="setup_services">AviumUI 功能</string>
-    <string name="services_pp_explanation">這些服務可協助您強化裝置的功能。資料將會根據 <xliff:g id="name" example="AviumUI">%1$s</xliff:g> 的隱私權政策使用。</string>
-    <string name="services_find_privacy_policy">您可以透過在其他裝置上造訪 <xliff:g id="uri" example="https://aviumui.org">%1$s</xliff:g> 來閱讀隱私權政策</string>
-    <string name="services_help_improve_cm">協助改善 <xliff:g id="name" example="AviumUI">%s</xliff:g></string>
-    <string name="services_metrics_label"><xliff:g id="name" example="Help improve AviumUI">%1$s</xliff:g> 經由傳送錯誤報告及使用資料給 <xliff:g id="name" example="AviumUI">%2$s</xliff:g>，這些資料不會用於識別您的身分，而是用於幫助團隊改善電池壽命、應用程式效能與新的 <xliff:g id="name" example="AviumUI">%3$s</xliff:g> 功能。</string>
-    <string name="services_os_nav_keys_label"><b>使用虛擬按鍵</b>替代實體按鍵。</string>
-    <string name="services_full_description"><xliff:g id="pp_explanation">%1$s</xliff:g>\n<xliff:g id="pp_find">%2$s</xliff:g></string>
     <string name="setup_navigation">導航欄</string>
     <string name="navigation_summary">選擇首選的導航方式</string>
     <string name="gesture_navigation">手勢導航</string>
     <string name="navbar_navigation">透過 3 個按鈕操作系統</string>
-    <string name="hide_gesture_hint">隱藏手勢導航條</string>
     <string name="setup_theme">佈景主題</string>
     <string name="theme_summary">深色佈景主題使用黑色背景，在某些螢幕上可延長電池續航時間</string>
     <string name="dark">深色</string>
     <string name="light">淺色</string>
+
+    <!-- AviumUI 特色功能頁 -->
+    <string name="setup_avium_features">AviumUI 特色功能</string>
+    <string name="avium_features_description">以下 <xliff:g id="name" example="AviumUI">%1$s</xliff:g> 特色功能預設開啟，您可依需求保留或關閉，日後也可隨時在「設定 → Avium 絕招」中調整。</string>
+    <string name="avium_feature_dynamic_island_title">靈動島</string>
+    <string name="avium_feature_dynamic_island_summary">以即時膠囊形式顯示通話、音樂、歌詞與持續通知，支援互動展開</string>
+    <string name="avium_feature_status_bar_lyric_title">狀態列歌詞</string>
+    <string name="avium_feature_status_bar_lyric_summary">播放音樂時在狀態列同步顯示即時歌詞</string>
+    <string name="avium_feature_colored_icons_title">狀態列彩色通知圖示</string>
+    <string name="avium_feature_colored_icons_summary">在狀態列中使用應用程式原本的彩色圖示顯示通知</string>
+    <string name="avium_feature_launcher_blur_title">桌面過渡模糊</string>
+    <string name="avium_feature_launcher_blur_summary">為應用程式啟動和退出等桌面過渡啟用全層級背景模糊效果</string>
+    <string name="avium_feature_pocket_mistouch_title">鎖定螢幕口袋防誤觸</string>
+    <string name="avium_feature_pocket_mistouch_summary">鎖定螢幕亮起時若頂部感測器被遮擋則攔截誤觸並自動熄屏</string>
+    <string name="avium_feature_smart_mistouch_title">解鎖後智慧防誤觸</string>
+    <string name="avium_feature_smart_mistouch_summary">在遊戲、全螢幕影片與單手握持邊緣時智慧攔截意外誤觸</string>
+
+    <string name="hide_gesture_hint">隱藏手勢導覽列</string>
+    <string name="pure_black_theme">使用純黑背景</string>
 </resources>

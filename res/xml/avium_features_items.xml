@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The AviumUI Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<ItemGroup xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <SwitchItem
+        android:id="@+id/feature_dynamic_island"
+        android:checked="true"
+        android:layout="@layout/setup_items_switch"
+        android:summary="@string/avium_feature_dynamic_island_summary"
+        android:title="@string/avium_feature_dynamic_island_title" />
+
+    <SwitchItem
+        android:id="@+id/feature_status_bar_lyric"
+        android:checked="true"
+        android:layout="@layout/setup_items_switch"
+        android:summary="@string/avium_feature_status_bar_lyric_summary"
+        android:title="@string/avium_feature_status_bar_lyric_title" />
+
+    <SwitchItem
+        android:id="@+id/feature_colored_icons"
+        android:checked="true"
+        android:layout="@layout/setup_items_switch"
+        android:summary="@string/avium_feature_colored_icons_summary"
+        android:title="@string/avium_feature_colored_icons_title" />
+
+    <SwitchItem
+        android:id="@+id/feature_launcher_blur"
+        android:checked="true"
+        android:layout="@layout/setup_items_switch"
+        android:summary="@string/avium_feature_launcher_blur_summary"
+        android:title="@string/avium_feature_launcher_blur_title" />
+
+    <SwitchItem
+        android:id="@+id/feature_pocket_mistouch"
+        android:checked="true"
+        android:layout="@layout/setup_items_switch"
+        android:summary="@string/avium_feature_pocket_mistouch_summary"
+        android:title="@string/avium_feature_pocket_mistouch_title" />
+
+    <SwitchItem
+        android:id="@+id/feature_smart_mistouch"
+        android:checked="true"
+        android:layout="@layout/setup_items_switch"
+        android:summary="@string/avium_feature_smart_mistouch_summary"
+        android:title="@string/avium_feature_smart_mistouch_title" />
+
+</ItemGroup>

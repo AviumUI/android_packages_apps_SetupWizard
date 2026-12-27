@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The AviumUI Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<WizardScript xmlns:wizard="http://schemas.android.com/apk/res/com.google.android.setupwizard"
+    wizard:firstAction="bluetooth_setup">
+
+    <WizardAction
+        id="bluetooth_setup"
+        wizard:uri="intent:#Intent;action=org.avium.setupwizard.BLUETOOTH_SETUP;end">
+        <result wizard:action="welcome_locale" />
+    </WizardAction>
+
+    <WizardAction
+        id="welcome_locale"
+        wizard:uri="intent:#Intent;action=org.avium.setupwizard.WELCOME_LOCALE;end">
+        <result wizard:action="network_setup" />
+    </WizardAction>
+
+    <WizardAction
+        id="network_setup"
+        wizard:uri="intent:#Intent;action=org.avium.setupwizard.NETWORK_SETUP;end">
+        <result wizard:action="device_specific" />
+    </WizardAction>
+
+    <WizardAction
+        id="device_specific"
+        wizard:uri="intent:#Intent;action=org.avium.setupwizard.DEVICE_SPECIFIC;end">
+        <result wizard:action="finish" />
+    </WizardAction>
+
+    <WizardAction
+        id="finish"
+        wizard:uri="intent:#Intent;action=org.avium.setupwizard.SETUP_COMPLETE;end" />
+
+</WizardScript>
