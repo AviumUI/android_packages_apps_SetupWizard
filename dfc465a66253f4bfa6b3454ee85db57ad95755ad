@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf885171_f0316ef9",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-27T10:31:01Z",
+      "side": 1,
+      "message": "模块名 `AviumSetupWizard`（及 `package\u003d\"org.avium.setupwizard\"`）与独立仓库 #500926 (`packages/apps/AviumSetupWizard`，已通过 #500915 纳入 manifest) 完全冲突，共存将直接触发 Soong `module \"AviumSetupWizard\" already defined` 错误；若已迁移至 #500926 应放弃本提交。",
+      "revId": "dfc465a66253f4bfa6b3454ee85db57ad95755ad",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "850741b8_0284ad71",
+        "filename": "AndroidManifest.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-27T10:31:01Z",
+      "side": 1,
+      "message": "应用以 `android:sharedUserId\u003d\"android.uid.system\"` 运行，但 `.settings.AviumFeaturesActivity`（以及 `.settings.NavigationSettingsActivity`、`.settings.ThemeSettingsActivity`）均设置 `android:exported\u003d\"true\"` 且无权限保护，任意第三方应用均可直接拉起并修改 `Settings.Secure`/`Settings.System` 及 `persist.avium.launcherblur`。如仅限内部向导调用应设为 `exported\u003d\"false\"` 或加 `signature|privileged` 权限校验。",
+      "revId": "dfc465a66253f4bfa6b3454ee85db57ad95755ad",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5f9e522_93feb430",
+        "filename": "AndroidManifest.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-27T10:31:01Z",
+      "side": 1,
+      "message": "`.FinishActivity` 设置了 `android:exported\u003d\"true\"` 但未绑定权限（文件上方定义的 `org.avium.setupwizard.permission.FINISH_SETUP` 也未应用到此处），任意第三方应用可拉起 `org.avium.setupwizard.SETUP_COMPLETE` 触发 `finishSetupWizard()` 写入 `DEVICE_PROVISIONED`/`USER_SETUP_COMPLETE` 并禁用入口组件。",
+      "revId": "dfc465a66253f4bfa6b3454ee85db57ad95755ad",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "039514a5_05498890",
+        "filename": "src/org/avium/setupwizard/network/SimMissingActivity.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-27T10:31:01Z",
+      "side": 1,
+      "message": "空指针崩溃风险：`activityResult.data` 在 `RESULT_CANCELED` 场景下经常为 `null`，直接使用 `data!!` 会抛出 `NullPointerException`，应改为 `data?.getBooleanExtra(\"onBackPressed\", false) \u003d\u003d true`。",
+      "revId": "dfc465a66253f4bfa6b3454ee85db57ad95755ad",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "143e1306_b6ac16ca",
+        "filename": "src/org/avium/setupwizard/privacy/LocationSettingsActivity.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-27T10:31:01Z",
+      "side": 1,
+      "message": "逻辑取反缺陷：`DISALLOW_SHARE_LOCATION` 为 `true` 表示禁止共享位置，此处漏写 `!`（应为 `checked and !userManager.hasUserRestriction(UserManager.DISALLOW_SHARE_LOCATION)`），会导致工作资料定位开关显示与实际相反，并在 `onNextPressed()` 中把 `setUserRestriction(..., !locationAccess.isChecked)` 写成相反状态。",
+      "revId": "dfc465a66253f4bfa6b3454ee85db57ad95755ad",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
